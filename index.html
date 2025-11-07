@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MenuCraft - Create Beautiful Digital Menus</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500;700&family=Dancing+Script:wght@700&family=Bebas+Neue&family=Montserrat:wght@400;600;700&display=swap');
+        
+        .menu-preview {
+            transition: all 0.3s ease;
+        }
+        
+        .menu-style-modern {
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        .menu-style-elegant {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .menu-style-casual {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .menu-style-creative {
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .menu-style-bold {
+            font-family: 'Bebas Neue', cursive;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hover-scale {
+            transition: transform 0.2s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: scale(1.02);
+        }
+        
+        .section-item {
+            transition: all 0.3s ease;
+        }
+        
+        .section-item:hover {
+            background-color: rgba(99, 102, 241, 0.05);
+        }
+        
+        .tab-active {
+            border-bottom: 3px solid #4f46e5;
+            color: #4f46e5;
+        }
+        
+        .menu-color-modern {
+            background-color: #ffffff;
+            color: #1f2937;
+        }
+        
+        .menu-color-elegant {
+            background-color: #f9fafb;
+            color: #111827;
+        }
+        
+        .menu-color-casual {
+            background-color: #fef3c7;
+            color: #78350f;
+        }
+        
+        .menu-color-creative {
+            background-color: #ede9fe;
+            color: #5b21b6;
+        }
+        
+        .menu-color-bold {
+            background-color: #1e293b;
+            color: #f1f5f9;
+        }
+        
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #4f46e5;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            display: none;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <i class="fas fa-utensils text-indigo-600 text-2xl mr-2"></i>
+                    <h1 class="text-2xl font-bold text-gray-900">MenuCraft</h1>
+                </div>
+                <p class="text-sm text-gray-500">Create beautiful digital menus in minutes</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Tabs -->
+        <div class="flex border-b border-gray-200 mb-6">
+            <button id="details-tab" class="px-4 py-2 font-medium text-gray-700 hover:text-indigo-600 tab-active" onclick="switchTab('details')">
+                <i class="fas fa-store mr-2"></i>Restaurant Details
+            </button>
+            <button id="menu-tab" class="px-4 py-2 font-medium text-gray-700 hover:text-indigo-600" onclick="switchTab('menu')">
+                <i class="fas fa-list mr-2"></i>Menu Builder
+            </button>
+            <button id="style-tab" class="px-4 py-2 font-medium text-gray-700 hover:text-indigo-600" onclick="switchTab('style')">
+                <i class="fas fa-palette mr-2"></i>Style Options
+            </button>
+            <button id="preview-tab" class="px-4 py-2 font-medium text-gray-700 hover:text-indigo-600" onclick="switchTab('preview')">
+                <i class="fas fa-eye mr-2"></i>Preview & Share
+            </button>
+        </div>
+
+        <!-- Tab Content -->
+        <div id="tab-content">
+            <!-- Restaurant Details Tab -->
+            <div id="details-content" class="tab-content fade-in">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Restaurant Information</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Restaurant Name</label>
+                            <input type="text" id="restaurant-name" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="The Cozy Cafe">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Tagline</label>
+                            <input type="text" id="restaurant-tagline" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Serving happiness since 2020">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Address</label>
+                            <input type="text" id="restaurant-address" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="123 Main St, City, State">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+                            <input type="text" id="restaurant-phone" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="(555) 123-4567">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Logo URL (optional)</label>
+                            <input type="text" id="restaurant-logo" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="https://example.com/logo.jpg">
+                        </div>
+                    </div>
+                    <div class="mt-6 flex justify-end">
+                        <button onclick="switchTab('menu')" class="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition">
+                            Next <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Builder Tab -->
+            <div id="menu-content" class="tab-content hidden">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-xl font-semibold text-gray-800">Menu Builder</h2>
+                        <button onclick="addSection()" class="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition">
+                            <i class="fas fa-plus mr-2"></i>Add Section
+                        </button>
+                    </div>
+                    
+                    <div id="menu-sections" class="space-y-4">
+                        <!-- Menu sections will be added here dynamically -->
+                    </div>
+                    
+                    <div class="mt-6 flex justify-between">
+                        <button onclick="switchTab('details')" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition">
+                            <i class="fas fa-arrow-left mr-2"></i>Previous
+                        </button>
+                        <button onclick="switchTab('style')" class="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition">
+                            Next <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Style Options Tab -->
+            <div id="style-content" class="tab-content hidden">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Choose Your Menu Style</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="border rounded-lg p-4 hover-scale cursor-pointer" onclick="selectStyle('modern')">
+                            <div class="h-32 bg-gray-100 rounded-md mb-3 flex items-center justify-center menu-style-modern menu-color-modern">
+                                <p class="text-lg font-medium">Modern</p>
+                            </div>
+                            <h3 class="font-medium text-gray-800">Modern</h3>
+                            <p class="text-sm text-gray-600">Clean and minimalist design</p>
+                        </div>
+                        
+                        <div class="border rounded-lg p-4 hover-scale cursor-pointer" onclick="selectStyle('elegant')">
+                            <div class="h-32 bg-gray-100 rounded-md mb-3 flex items-center justify-center menu-style-elegant menu-color-elegant">
+                                <p class="text-lg font-medium">Elegant</p>
+                            </div>
+                            <h3 class="font-medium text-gray-800">Elegant</h3>
+                            <p class="text-sm text-gray-600">Sophisticated and refined</p>
+                        </div>
+                        
+                        <div class="border rounded-lg p-4 hover-scale cursor-pointer" onclick="selectStyle('casual')">
+                            <div class="h-32 bg-gray-100 rounded-md mb-3 flex items-center justify-center menu-style-casual menu-color-casual">
+                                <p class="text-lg font-medium">Casual</p>
+                            </div>
+                            <h3 class="font-medium text-gray-800">Casual</h3>
+                            <p class="text-sm text-gray-600">Friendly and approachable</p>
+                        </div>
+                        
+                        <div class="border rounded-lg p-4 hover-scale cursor-pointer" onclick="selectStyle('creative')">
+                            <div class="h-32 bg-gray-100 rounded-md mb-3 flex items-center justify-center menu-style-creative menu-color-creative">
+                                <p class="text-lg font-medium">Creative</p>
+                            </div>
+                            <h3 class="font-medium text-gray-800">Creative</h3>
+                            <p class="text-sm text-gray-600">Artistic and unique</p>
+                        </div>
+                        
+                        <div class="border rounded-lg p-4 hover-scale cursor-pointer" onclick="selectStyle('bold')">
+                            <div class="h-32 bg-gray-100 rounded-md mb-3 flex items-center justify-center menu-style-bold menu-color-bold">
+                                <p class="text-lg font-medium">Bold</p>
+                            </div>
+                            <h3 class="font-medium text-gray-800">Bold</h3>
+                            <p class="text-sm text-gray-600">Strong and impactful</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 flex justify-between">
+                        <button onclick="switchTab('menu')" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition">
+                            <i class="fas fa-arrow-left mr-2"></i>Previous
+                        </button>
+                        <button onclick="switchTab('preview')" class="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition">
+                            Next <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preview & Share Tab -->
+            <div id="preview-content" class="tab-content hidden">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Preview & Share Your Menu</h2>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-700 mb-3">Menu Preview</h3>
+                            <div id="menu-preview" class="border rounded-lg p-4 max-h-96 overflow-y-auto menu-preview">
+                                <!-- Menu preview will be generated here -->
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-700 mb-3">Share Options</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Menu Link</label>
+                                    <div class="flex">
+                                        <input type="text" id="menu-link" class="flex-1 px-3 py-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-indigo-500" readonly>
+                                        <button onclick="copyLink()" class="px-4 py-2 bg-indigo-600 text-white rounded-r-md hover:bg-indigo-700 transition">
+                                            <i class="fas fa-copy"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">QR Code</label>
+                                    <div class="border rounded-lg p-4 bg-gray-50 flex justify-center">
+                                        <div id="qrcode"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex space-x-3">
+                                    <button onclick="downloadQR()" class="flex-1 px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition">
+                                        <i class="fas fa-download mr-2"></i>Download QR
+                                    </button>
+                                    <button onclick="printMenu()" class="flex-1 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">
+                                        <i class="fas fa-print mr-2"></i>Print Menu
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 flex justify-between">
+                        <button onclick="switchTab('style')" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition">
+                            <i class="fas fa-arrow-left mr-2"></i>Previous
+                        </button>
+                        <button onclick="startNew()" class="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition">
+                            <i class="fas fa-plus mr-2"></i>Create New Menu
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 right-4 bg-green-600 text-white px-4 py-2 rounded-md shadow-lg transform translate-y-full transition-transform duration-300">
+        <span id="toast-message">Success!</span>
+    </div>
+
+    <script>
+        // Global variables
+        let menuData = {
+            restaurant: {
+                name: '',
+                tagline: '',
+                address: '',
+                phone: '',
+                logo: ''
+            },
+            sections: [],
+            style: 'modern'
+        };
+        
+        let sectionCounter = 0;
+        let itemCounter = 0;
+        let qrCode = null;
+        
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add a default section
+            addSection();
+            
+            // Load saved data if exists
+            loadSavedData();
+        });
+        
+        // Tab switching
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('[id$="-tab"]').forEach(tab => {
+                tab.classList.remove('tab-active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(`${tabName}-content`).classList.remove('hidden');
+            document.getElementById(`${tabName}-tab`).classList.add('tab-active');
+            
+            // Save data when switching tabs
+            saveData();
+            
+            // Generate preview if switching to preview tab
+            if (tabName === 'preview') {
+                generatePreview();
+                generateQRCode();
+            }
+        }
+        
+        // Add a new section
+        function addSection() {
+            const sectionId = `section-${sectionCounter++}`;
+            const sectionHtml = `
+                <div id="${sectionId}" class="border rounded-lg p-4 section-item">
+                    <div class="flex justify-between items-center mb-3">
+                        <input type="text" placeholder="Section Name (e.g., Appetizers)" class="text-lg font-medium text-gray-800 bg-transparent border-b border-transparent hover:border-gray-300 focus:border-indigo-500 focus:outline-none px-1" onchange="updateSectionName('${sectionId}', this.value)">
+                        <button onclick="removeSection('${sectionId}')" class="text-red-500 hover:text-red-700">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <div class="space-y-2" id="${sectionId}-items">
+                        <!-- Items will be added here -->
+                    </div>
+                    <button onclick="addItem('${sectionId}')" class="mt-3 px-3 py-1 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition text-sm">
+                        <i class="fas fa-plus mr-1"></i>Add Item
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById('menu-sections').insertAdjacentHTML('beforeend', sectionHtml);
+            
+            // Add to data structure
+            menuData.sections.push({
+                id: sectionId,
+                name: '',
+                items: []
+            });
+            
+            // Add a default item
+            addItem(sectionId);
+        }
+        
+        // Remove a section
+        function removeSection(sectionId) {
+            const sectionElement = document.getElementById(sectionId);
+            sectionElement.remove();
+            
+            // Remove from data structure
+            menuData.sections = menuData.sections.filter(section => section.id !== sectionId);
+        }
+        
+        // Add an item to a section
+        function addItem(sectionId) {
+            const itemId = `item-${itemCounter++}`;
+            const itemHtml = `
+                <div id="${itemId}" class="flex items-center space-x-2 p-2 bg-gray-50 rounded-md">
+                    <input type="text" placeholder="Item name" class="flex-1 px-2 py-1 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-indigo-500" onchange="updateItemName('${sectionId}', '${itemId}', this.value)">
+                    <input type="text" placeholder="Description" class="flex-2 px-2 py-1 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-indigo-500" onchange="updateItemDescription('${sectionId}', '${itemId}', this.value)">
+                    <input type="text" placeholder="Price" class="w-20 px-2 py-1 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-indigo-500" onchange="updateItemPrice('${sectionId}', '${itemId}', this.value)">
+                    <button onclick="removeItem('${sectionId}', '${itemId}')" class="text-red-500 hover:text-red-700">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById(`${sectionId}-items`).insertAdjacentHTML('beforeend', itemHtml);
+            
+            // Add to data structure
+            const section = menuData.sections.find(s => s.id === sectionId);
+            if (section) {
+                section.items.push({
+                    id: itemId,
+                    name: '',
+                    description: '',
+                    price: ''
+                });
+            }
+        }
+        
+        // Remove an item from a section
+        function removeItem(sectionId, itemId) {
+            const itemElement = document.getElementById(itemId);
+            itemElement.remove();
+            
+            // Remove from data structure
+            const section = menuData.sections.find(s => s.id === sectionId);
+            if (section) {
+                section.items = section.items.filter(item => item.id !== itemId);
+            }
+        }
+        
+        // Update section name
+        function updateSectionName(sectionId, value) {
+            const section = menuData.sections.find(s => s.id === sectionId);
+            if (section) {
+                section.name = value;
+            }
+        }
+        
+        // Update item name
+        function updateItemName(sectionId, itemId, value) {
+            const section = menuData.sections.find(s => s.id === sectionId);
+            if (section) {
+                const item = section.items.find(i => i.id === itemId);
+                if (item) {
+                    item.name = value;
+                }
+            }
+        }
+        
+        // Update item description
+        function updateItemDescription(sectionId, itemId, value) {
+            const section = menuData.sections.find(s => s.id === sectionId);
+            if (section) {
+                const item = section.items.find(i => i.id === itemId);
+                if (item) {
+                    item.description = value;
+                }
+            }
+        }
+        
+        // Update item price
+        function updateItemPrice(sectionId, itemId, value) {
+            const section = menuData.sections.find(s => s.id === sectionId);
+            if (section) {
+                const item = section.items.find(i => i.id === itemId);
+                if (item) {
+                    item.price = value;
+                }
+            }
+        }
+        
+        // Select menu style
+        function selectStyle(style) {
+            menuData.style = style;
+            
+            // Update UI to show selected style
+            document.querySelectorAll('#style-content .border').forEach(el => {
+                el.classList.remove('border-indigo-500', 'bg-indigo-50');
+            });
+            
+            event.currentTarget.classList.add('border-indigo-500', 'bg-indigo-50');
+            
+            showToast('Style selected: ' + style.charAt(0).toUpperCase() + style.slice(1));
+        }
+        
+        // Generate menu preview
+        function generatePreview() {
+            // Collect restaurant details
+            menuData.restaurant.name = document.getElementById('restaurant-name').value || 'Restaurant Name';
+            menuData.restaurant.tagline = document.getElementById('restaurant-tagline').value || '';
+            menuData.restaurant.address = document.getElementById('restaurant-address').value || '';
+            menuData.restaurant.phone = document.getElementById('restaurant-phone').value || '';
+            menuData.restaurant.logo = document.getElementById('restaurant-logo').value || '';
+            
+            // Generate preview HTML
+            let previewHtml = `
+                <div class="menu-preview menu-style-${menuData.style} menu-color-${menuData.style} p-6 rounded-lg">
+            `;
+            
+            // Add restaurant header
+            if (menuData.restaurant.logo) {
+                previewHtml += `<div class="text-center mb-4"><img src="${menuData.restaurant.logo}" alt="${menuData.restaurant.name}" class="h-16 mx-auto"></div>`;
+            }
+            
+            previewHtml += `
+                <h1 class="text-2xl font-bold text-center mb-2">${menuData.restaurant.name}</h1>
+            `;
+            
+            if (menuData.restaurant.tagline) {
+                previewHtml += `<p class="text-center mb-4">${menuData.restaurant.tagline}</p>`;
+            }
+            
+            // Add menu sections
+            menuData.sections.forEach(section => {
+                if (section.name || section.items.some(item => item.name)) {
+                    previewHtml += `
+                        <div class="mb-6">
+                            <h2 class="text-xl font-semibold mb-3 pb-1 border-b">${section.name || 'Section'}</h2>
+                            <div class="space-y-2">
+                    `;
+                    
+                    section.items.forEach(item => {
+                        if (item.name) {
+                            previewHtml += `
+                                <div class="flex justify-between">
+                                    <div class="flex-1">
+                                        <h3 class="font-medium">${item.name}</h3>
+                                        ${item.description ? `<p class="text-sm opacity-75">${item.description}</p>` : ''}
+                                    </div>
+                                    <div class="ml-4 font-medium">${item.price || '$0.00'}</div>
+                                </div>
+                            `;
+                        }
+                    });
+                    
+                    previewHtml += `
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+            
+            // Add footer
+            if (menuData.restaurant.address || menuData.restaurant.phone) {
+                previewHtml += `
+                    <div class="mt-6 pt-4 border-t text-center text-sm">
+                        ${menuData.restaurant.address ? `<p>${menuData.restaurant.address}</p>` : ''}
+                        ${menuData.restaurant.phone ? `<p>${menuData.restaurant.phone}</p>` : ''}
+                    </div>
+                `;
+            }
+            
+            previewHtml += `</div>`;
+            
+            document.getElementById('menu-preview').innerHTML = previewHtml;
+            
+            // Generate shareable link
+            const menuDataString = encodeURIComponent(JSON.stringify(menuData));
+            const menuLink = `${window.location.origin}${window.location.pathname}?menu=${menuDataString}`;
+            document.getElementById('menu-link').value = menuLink;
+        }
+        
+        // Generate QR code
+        function generateQRCode() {
+            const menuLink = document.getElementById('menu-link').value;
+            
+            // Clear previous QR code
+            document.getElementById('qrcode').innerHTML = '';
+            
+            // Generate new QR code
+            qrCode = new QRCode(document.getElementById('qrcode'), {
+                text: menuLink,
+                width: 200,
+                height: 200,
+                colorDark: '#000000',
+                colorLight: '#ffffff',
+                correctLevel: QRCode.CorrectLevel.H
+            });
+        }
+        
+        // Copy link to clipboard
+        function copyLink() {
+            const menuLink = document.getElementById('menu-link');
+            menuLink.select();
+            document.execCommand('copy');
+            showToast('Link copied to clipboard!');
+        }
+        
+        // Download QR code
+        function downloadQR() {
+            const canvas = document.querySelector('#qrcode canvas');
+            if (canvas) {
+                const link = document.createElement('a');
+                link.download = 'menu-qr-code.png';
+                link.href = canvas.toDataURL();
+                link.click();
+                showToast('QR code downloaded!');
+            }
+        }
+        
+        // Print menu
+        function printMenu() {
+            const printContent = document.getElementById('menu-preview').innerHTML;
+            const originalContent = document.body.innerHTML;
+            
+            document.body.innerHTML = `
+                <html>
+                    <head>
+                        <title>${menuData.restaurant.name} - Menu</title>
+                        <style>
+                            @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500;700&family=Dancing+Script:wght@700&family=Bebas+Neue&family=Montserrat:wght@400;600;700&display=swap');
+                            
+                            .menu-style-modern { font-family: 'Roboto', sans-serif; }
+                            .menu-style-elegant { font-family: 'Playfair Display', serif; }
+                            .menu-style-casual { font-family: 'Montserrat', sans-serif; }
+                            .menu-style-creative { font-family: 'Dancing Script', cursive; }
+                            .menu-style-bold { font-family: 'Bebas Neue', cursive; }
+                            
+                            .menu-color-modern { background-color: #ffffff; color: #1f2937; }
+                            .menu-color-elegant { background-color: #f9fafb; color: #111827; }
+                            .menu-color-casual { background-color: #fef3c7; color: #78350f; }
+                            .menu-color-creative { background-color: #ede9fe; color: #5b21b6; }
+                            .menu-color-bold { background-color: #1e293b; color: #f1f5f9; }
+                            
+                            @media print {
+                                body { margin: 0; }
+                            }
+                        </style>
+                    </head>
+                    <body>
+                        ${printContent}
+                    </body>
+                </html>
+            `;
+            
+            window.print();
+            document.body.innerHTML = originalContent;
+            location.reload();
+        }
+        
+        // Start a new menu
+        function startNew() {
+            if (confirm('Are you sure you want to start a new menu? Your current menu will be lost if not saved.')) {
+                // Reset data
+                menuData = {
+                    restaurant: {
+                        name: '',
+                        tagline: '',
+                        address: '',
+                        phone: '',
+                        logo: ''
+                    },
+                    sections: [],
+                    style: 'modern'
+                };
+                
+                // Reset counters
+                sectionCounter = 0;
+                itemCounter = 0;
+                
+                // Clear form fields
+                document.getElementById('restaurant-name').value = '';
+                document.getElementById('restaurant-tagline').value = '';
+                document.getElementById('restaurant-address').value = '';
+                document.getElementById('restaurant-phone').value = '';
+                document.getElementById('restaurant-logo').value = '';
+                
+                // Clear menu sections
+                document.getElementById('menu-sections').innerHTML = '';
+                
+                // Add a default section
+                addSection();
+                
+                // Switch to first tab
+                switchTab('details');
+                
+                showToast('New menu created!');
+            }
+        }
+        
+        // Save data to localStorage
+        function saveData() {
+            // Collect restaurant details
+            menuData.restaurant.name = document.getElementById('restaurant-name').value || '';
+            menuData.restaurant.tagline = document.getElementById('restaurant-tagline').value || '';
+            menuData.restaurant.address = document.getElementById('restaurant-address').value || '';
+            menuData.restaurant.phone = document.getElementById('restaurant-phone').value || '';
+            menuData.restaurant.logo = document.getElementById('restaurant-logo').value || '';
+            
+            localStorage.setItem('menuData', JSON.stringify(menuData));
+        }
+        
+        // Load saved data from localStorage
+        function loadSavedData() {
+            const savedData = localStorage.getItem('menuData');
+            if (savedData) {
+                try {
+                    menuData = JSON.parse(savedData);
+                    
+                    // Restore restaurant details
+                    document.getElementById('restaurant-name').value = menuData.restaurant.name || '';
+                    document.getElementById('restaurant-tagline').value = menuData.restaurant.tagline || '';
+                    document.getElementById('restaurant-address').value = menuData.restaurant.address || '';
+                    document.getElementById('restaurant-phone').value = menuData.restaurant.phone || '';
+                    document.getElementById('restaurant-logo').value = menuData.restaurant.logo || '';
+                    
+                    // Restore menu sections
+                    document.getElementById('menu-sections').innerHTML = '';
+                    menuData.sections.forEach(section => {
+                        const sectionId = `section-${sectionCounter++}`;
+                        section.id = sectionId;
+                        
+                        const sectionHtml = `
+                            <div id="${sectionId}" class="border rounded-lg p-4 section-item">
+                                <div class="flex justify-between items-center mb-3">
+                                    <input type="text" placeholder="Section Name (e.g., Appetizers)" value="${section.name}" class="text-lg font-medium text-gray-800 bg-transparent border-b border-transparent hover:border-gray-300 focus:border-indigo-500 focus:outline-none px-1" onchange="updateSectionName('${sectionId}', this.value)">
+                                    <button onclick="removeSection('${sectionId}')" class="text-red-500 hover:text-red-700">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                                <div class="space-y-2" id="${sectionId}-items">
+                                    <!-- Items will be added here -->
+                                </div>
+                                <button onclick="addItem('${sectionId}')" class="mt-3 px-3 py-1 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition text-sm">
+                                    <i class="fas fa-plus mr-1"></i>Add Item
+                                </button>
+                            </div>
+                        `;
+                        
+                        document.getElementById('menu-sections').insertAdjacentHTML('beforeend', sectionHtml);
+                        
+                        // Restore items
+                        section.items.forEach(item => {
+                            const itemId = `item-${itemCounter++}`;
+                            item.id = itemId;
+                            
+                            const itemHtml = `
+                                <div id="${itemId}" class="flex items-center space-x-2 p-2 bg-gray-50 rounded-md">
+                                    <input type="text" placeholder="Item name" value="${item.name}" class="flex-1 px-2 py-1 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-indigo-500" onchange="updateItemName('${sectionId}', '${itemId}', this.value)">
+                                    <input type="text" placeholder="Description" value="${item.description}" class="flex-2 px-2 py-1 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-indigo-500" onchange="updateItemDescription('${sectionId}', '${itemId}', this.value)">
+                                    <input type="text" placeholder="Price" value="${item.price}" class="w-20 px-2 py-1 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-indigo-500" onchange="updateItemPrice('${sectionId}', '${itemId}', this.value)">
+                                    <button onclick="removeItem('${sectionId}', '${itemId}')" class="text-red-500 hover:text-red-700">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            `;
+                            
+                            document.getElementById(`${sectionId}-items`).insertAdjacentHTML('beforeend', itemHtml);
+                        });
+                    });
+                    
+                    // If no sections, add a default one
+                    if (menuData.sections.length === 0) {
+                        addSection();
+                    }
+                } catch (e) {
+                    console.error('Error loading saved data:', e);
+                    addSection();
+                }
+            }
+        }
+        
+        // Load menu from URL parameters
+        function loadMenuFromURL() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const menuParam = urlParams.get('menu');
+            
+            if (menuParam) {
+                try {
+                    menuData = JSON.parse(decodeURIComponent(menuParam));
+                    
+                    // Display the menu directly
+                    document.body.innerHTML = `
+                        <div class="min-h-screen bg-gray-100 py-8">
+                            <div class="max-w-4xl mx-auto px-4">
+                                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                                    <div id="shared-menu" class="menu-preview menu-style-${menuData.style} menu-color-${menuData.style} p-6">
+                                        <!-- Menu will be rendered here -->
+                                    </div>
+                                    <div class="bg-gray-100 p-4 text-center">
+                                        <p class="text-sm text-gray-600">Created with MenuCraft</p>
+                                        <a href="${window.location.origin}${window.location.pathname}" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium">Create your own menu</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    // Render the shared menu
+                    let menuHtml = '';
+                    
+                    // Add restaurant header
+                    if (menuData.restaurant.logo) {
+                        menuHtml += `<div class="text-center mb-4"><img src="${menuData.restaurant.logo}" alt="${menuData.restaurant.name}" class="h-16 mx-auto"></div>`;
+                    }
+                    
+                    menuHtml += `
+                        <h1 class="text-2xl font-bold text-center mb-2">${menuData.restaurant.name}</h1>
+                    `;
+                    
+                    if (menuData.restaurant.tagline) {
+                        menuHtml += `<p class="text-center mb-4">${menuData.restaurant.tagline}</p>`;
+                    }
+                    
+                    // Add menu sections
+                    menuData.sections.forEach(section => {
+                        if (section.name || section.items.some(item => item.name)) {
+                            menuHtml += `
+                                <div class="mb-6">
+                                    <h2 class="text-xl font-semibold mb-3 pb-1 border-b">${section.name || 'Section'}</h2>
+                                    <div class="space-y-2">
+                            `;
+                            
+                            section.items.forEach(item => {
+                                if (item.name) {
+                                    menuHtml += `
+                                        <div class="flex justify-between">
+                                            <div class="flex-1">
+                                                <h3 class="font-medium">${item.name}</h3>
+                                                ${item.description ? `<p class="text-sm opacity-75">${item.description}</p>` : ''}
+                                            </div>
+                                            <div class="ml-4 font-medium">${item.price || '$0.00'}</div>
+                                        </div>
+                                    `;
+                                }
+                            });
+                            
+                            menuHtml += `
+                                    </div>
+                                </div>
+                            `;
+                        }
+                    });
+                    
+                    // Add footer
+                    if (menuData.restaurant.address || menuData.restaurant.phone) {
+                        menuHtml += `
+                            <div class="mt-6 pt-4 border-t text-center text-sm">
+                                ${menuData.restaurant.address ? `<p>${menuData.restaurant.address}</p>` : ''}
+                                ${menuData.restaurant.phone ? `<p>${menuData.restaurant.phone}</p>` : ''}
+                            </div>
+                        `;
+                    }
+                    
+                    document.getElementById('shared-menu').innerHTML = menuHtml;
+                    
+                    return true; // Indicate that we're showing a shared menu
+                } catch (e) {
+                    console.error('Error loading menu from URL:', e);
+                }
+            }
+            
+            return false; // Not showing a shared menu
+        }
+        
+        // Show toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            
+            toastMessage.textContent = message;
+            toast.classList.remove('translate-y-full');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-full');
+            }, 3000);
+        }
+        
+        // Check if we need to load a shared menu on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!loadMenuFromURL()) {
+                // Regular app initialization
+                addSection();
+                loadSavedData();
+            }
+        });
+    </script>
+</body>
+</html>
